@@ -1,0 +1,882 @@
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Target.lean 216562d73764ac30282df8349873520612ed9a6041a4b3b493e1e2c99fa439af
+Checking Wire.lean 2cedbafcc8c123d28e7fae86ec9d25134ea425abb7d0c0309c3142d695c90d33
+Checking Packing.lean c73e93a1890a8a915feccc6bb72ea84e8a80113e6e29331f12774e52bca1e796
+Checking RewriteTree.lean 77e64da65de8fd4f8a70ebf2164f8f989b2b1d07a43d6e2032b6d90b7bdd13a7
+Checking Fringe.lean 190064e5d3c5c7f73a9f143a2038db50919957c2acf1d372431daf23d065034e
+Checking Port.lean e07b51afc22ab7e0dadeb6dced23da7861839465119d38733abea8feb24c7e42
+Checking Encode.lean cdd9462419b847882ce5d7b467a9378a2171790444a2460de5368d400321695a
+Checking Normalize.lean a4991efaabf4a7196fc78bd132b5d57d08a3a43148b2c7c72991d9e802cf9520
+Checking Under.lean 4a66f28cb8e080fabce8f979ad2717a7ea80c4bbd720ef5f7447b8bafbdd2707
+Checking Transport.lean f8e36fc1479b62c36f67af423b710ca32e98d9a1248a89a55991ebc83baa814e
+Checking Count.lean 9883a94e24d5968d8ac5cd790712289ef2bee2b269b7c60756c67ff96ddc2454
+Checking Construction.lean 0934ccc5d063ce5bac45db2a61e03fa5868c210932cee919c66221cc8e4ec3c3
+Checking Iterate.lean 3ef604bc7528ac8110088fd36753615b7065a52ce72c20bd545db7e593a8cc66
+Checking Rewire.lean 54232c0a682ddfdc8b6d048e1a1613aad1effb501ff45844e5b8735a82b050a4
+Checking Fiber.lean 2cf856b567f2cd0545e711ad28adfe09019e3c224bfe051479b5bdae06b1fb50
+Checking Compare.lean 5b035d55432efc54283f9ab69c13bda4e44fac2b1506b79fb31c8cc9ba18e3af
+Checking Quotient.lean f5d968ec71d1c3357e9e1c5edec0a01f092aa9133e96dc5b0f2e4d42f3ddb619
+Checking ShiftGraph.lean 9960a5d1f462964a10156b6c1cfede89a17c19a52a2e1218634ffa7c1ae5c050
+Checking LocalBounds.lean d64c7cbc35de8752cf081ad60aae17cd210f338bd3d431c3dbbbe17b49636bf7
+Checking ShiftSide.lean 320be3dd292fc61137aaa5e398f4a1d162d0d40199efc72a770123ceeeaf6b1b
+Checking ShiftCover.lean 79e3fc7ca2d8606e5db327b0c46e2ba9b1f84871656c734e56f6089cc20f9b42
+Checking Shift.lean f0b982a56b83a49bbedf1d84dc8de88e1a2f64114474e7e3a86870a6c8b54326
+Checking Star.lean f6ab79e426bc75b4fbe653e7571951d27f3be1ced728497ca566e242511f8f07
+Checking Residues.lean f784f2298235d1c967140828c8edee6f6b01ba2be44888bf9ef79f2fd35627e5
+Checking Extremal.lean 3a44dc49f4c656078069a0eb948b0bab92b66ef61167d8d6a2c18c9ee13449a5
+Checking Report.lean a20e73bcfde721fff3aff33c05e5da56eeab9bb6af21212ba561692e3cb66c2b
+Checking Audit.lean 518bc8ec2ff65d25314b91aa91c8e241d899abf932fa387106759b424455e8f0
+def Tree298.Legal : {V : Type} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => ∀ B ⊆ S, (SimpleGraph.induce (↑B) G).Connected → B.card ≤ 4
+'Tree298.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Maximum : {V : Type} → SimpleGraph V → Finset V → Prop :=
+fun {V} G S => Tree298.Legal G S ∧ ∀ (R : Finset V), Tree298.Legal G R → R.card ≤ S.card
+'Tree298.Maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.winners : {V : Type} → [Fintype V] → SimpleGraph V → Finset (Finset V) :=
+fun {V} [Fintype V] G => Finset.filter (Tree298.Maximum G) Finset.univ
+'Tree298.winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.phi : {V : Type} → [Fintype V] → SimpleGraph V → ℕ :=
+fun {V} [Fintype V] G => (Tree298.winners G).card
+'Tree298.phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.value : ℕ → ℕ → ℕ :=
+fun p q => if p = 0 then 1 else 5 ^ (p - 1) + (p + 3 - q).choose p
+'Tree298.value' depends on axioms: [propext]
+def Tree298.Claim : Prop :=
+∀ (p q : ℕ),
+  q ≤ 4 →
+    0 < 5 * p + q →
+      (∀ (G : SimpleGraph (Fin (5 * p + q))), G.IsTree → Tree298.phi G ≤ Tree298.value p q) ∧
+        ∃ G, G.IsTree ∧ Tree298.phi G = Tree298.value p q
+'Tree298.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.mem_winners {V : Type} [Fintype V] (G : SimpleGraph V) (S : Finset V) :
+  S ∈ Tree298.winners G ↔ Tree298.Maximum G S
+'Tree298.mem_winners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.small {V : Type} [Fintype V] (G : SimpleGraph V) (h : Fintype.card V ≤ 4) : Tree298.phi G = 1
+'Tree298.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.induced_propagate {V : Type} {G : SimpleGraph V} {A : Finset V} (hA : (SimpleGraph.induce (↑A) G).Connected)
+  {P : V → Prop} {v : V} (hv : v ∈ A) (base : P v) (step : ∀ x ∈ A, ∀ y ∈ A, G.Adj x y → P x → P y) (x : V) :
+  x ∈ A → P x
+'Tree298.induced_propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.root_suffix {V : Type} {G : SimpleGraph V} (hG : G.IsTree) (o : V) {A : Finset V}
+  (hA : (SimpleGraph.induce (↑A) G).Connected) {v : V} (hv : v ∈ A) (hmin : ∀ z ∈ A, G.dist o v ≤ G.dist o z) (x : V) :
+  x ∈ A →
+    ∀ (p : G.Walk o x),
+      p.IsPath → p.length = G.dist o x → v ∈ p.support ∧ ∀ z ∈ p.support, G.dist o v ≤ G.dist o z → z ∈ A
+'Tree298.root_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.deeper_mem {V : Type} {G : SimpleGraph V} (hG : G.IsTree) (o : V) {A B : Finset V}
+  (hA : (SimpleGraph.induce (↑A) G).Connected) (hB : (SimpleGraph.induce (↑B) G).Connected) {v w x : V} (hv : v ∈ A)
+  (hw : w ∈ B) (hxa : x ∈ A) (hxb : x ∈ B) (hminA : ∀ z ∈ A, G.dist o v ≤ G.dist o z)
+  (hminB : ∀ z ∈ B, G.dist o w ≤ G.dist o z) (hle : G.dist o w ≤ G.dist o v) : v ∈ B
+'Tree298.deeper_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.grow_connected {V : Type} {G : SimpleGraph V} {A : Finset V} (hA : (SimpleGraph.induce (↑A) G).Connected)
+  {v : V} (hv : v ∈ A) (k : ℕ) (hk : k + 1 ≤ A.card) :
+  ∃ C ⊆ A, v ∈ C ∧ C.card = k + 1 ∧ (SimpleGraph.induce (↑C) G).Connected
+'Tree298.grow_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.legal_iff_no_five {V : Type} (G : SimpleGraph V) (A : Finset V) :
+  Tree298.Legal G A ↔ ¬∃ C ⊆ A, C.card = 5 ∧ (SimpleGraph.induce (↑C) G).Connected
+'Tree298.legal_iff_no_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.peel_block {V : Type} {G : SimpleGraph V} (hG : G.IsTree) (A : Finset V) (hbad : ¬Tree298.Legal G A) :
+  ∃ C v,
+    C ⊆ A ∧
+      C.card = 5 ∧
+        (SimpleGraph.induce (↑C) G).Connected ∧
+          v ∈ C ∧ ∀ D ⊆ A.erase v, D.card = 5 → (SimpleGraph.induce (↑D) G).Connected → Disjoint C D
+'Tree298.peel_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.packing_on {V : Type} {G : SimpleGraph V} (hG : G.IsTree) (A : Finset V) :
+  ∃ r B,
+    (∀ (i : Fin r), B i ⊆ A) ∧
+      (∀ (i : Fin r), (B i).card = 5) ∧
+        (∀ (i : Fin r), (SimpleGraph.induce (↑(B i)) G).Connected) ∧
+          (Pairwise fun i j => Disjoint (B i) (B j)) ∧ ∃ S ⊆ A, Tree298.Legal G S ∧ S.card + r = A.card
+'Tree298.packing_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.packing_exists {V : Type} {G : SimpleGraph V} [Fintype V] (hG : G.IsTree) :
+  ∃ r B,
+    (∀ (i : Fin r), (B i).card = 5) ∧
+      (∀ (i : Fin r), (SimpleGraph.induce (↑(B i)) G).Connected) ∧
+        (Pairwise fun i j => Disjoint (B i) (B j)) ∧ ∃ S, Tree298.Legal G S ∧ S.card + r = Fintype.card V
+'Tree298.packing_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.fits : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun a b x y => (x = 0 ∨ x + a ≤ 4) ∧ (y = 0 ∨ y + b ≤ 4) ∧ (x = 0 ∨ y = 0 ∨ x + y + a + b ≤ 4)
+'Tree298.fits' does not depend on any axioms
+def Tree298.send : ℕ → ℕ → ℕ → ℕ → ℕ × ℕ :=
+fun a b x y => if 0 < x ∧ y = 0 ∧ 4 < x + a + b then (0, x + a) else (x, y)
+'Tree298.send' does not depend on any axioms
+Tree298.send_injective (a b x y u v : ℕ) (hy : y ≤ 4 - b) (hv : v ≤ 4 - b)
+  (he : Tree298.send a b x y = Tree298.send a b u v) : x = u ∧ y = v
+'Tree298.send_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.send_fits (a b x y : ℕ) (h : Tree298.fits a b x y) :
+  Tree298.fits (a + b) 0 (Tree298.send a b x y).1 (Tree298.send a b x y).2
+'Tree298.send_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.second_bound (a b x y : ℕ) (h : Tree298.fits a b x y) : y ≤ 4 - b
+'Tree298.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Choices : ℕ → ℕ → Type :=
+fun a b => { p // Tree298.fits a b p.1 p.2 }
+'Tree298.Choices' does not depend on any axioms
+def Tree298.embed : (a b : ℕ) → Tree298.Choices a b → Tree298.Choices (a + b) 0 :=
+fun a b p => ⟨Tree298.send a b (↑p).1 (↑p).2, ⋯⟩
+'Tree298.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.edge_replacement (a b : ℕ) (p q : Tree298.Choices a b) (he : Tree298.embed a b p = Tree298.embed a b q) : p = q
+'Tree298.edge_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.fringe_numeric (a n l r : ℕ) (hn : 2 ≤ n) (h₁ : 5 + a ≤ l + 4) (h₂ : 5 + a ≤ r + 4)
+  (h₃ : l + r + (n - 2) ≤ 5 + a) : n ≤ 1 + (4 - a)
+'Tree298.fringe_numeric' depends on axioms: [propext, Quot.sound]
+Tree298.two_fringes (a n : ℕ) (h : 2 ≤ n → ∃ l r, 5 + a ≤ l + 4 ∧ 5 + a ≤ r + 4 ∧ l + r + (n - 2) ≤ 5 + a) :
+  n ≤ 1 + (4 - a)
+'Tree298.two_fringes' depends on axioms: [propext, Quot.sound]
+Tree298.path_positions (a t : ℕ) : t < 1 + (4 - a) ↔ t = 0 ∨ t + a ≤ 4
+'Tree298.path_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.rank_position (a n : ℕ) (h : 2 ≤ n → ∃ l r, 5 + a ≤ l + 4 ∧ 5 + a ≤ r + 4 ∧ l + r + (n - 2) ≤ 5 + a)
+  (i : Fin n) : ↑i = 0 ∨ ↑i + a ≤ 4
+'Tree298.rank_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.single_positive_count (a b : ℕ) : 4 - a + (4 - b) ≤ 4 - (a + b) + 4
+'Tree298.single_positive_count' depends on axioms: [propext, Quot.sound]
+Tree298.packing_bound {V : Type} [Fintype V] {r : ℕ} (G : SimpleGraph V) (B : Fin r → Finset V)
+  (hd : Pairwise fun i j => Disjoint (B i) (B j)) (hc : ∀ (i : Fin r), (B i).card = 5)
+  (ht : ∀ (i : Fin r), (SimpleGraph.induce (↑(B i)) G).Connected) (S : Finset V) (hs : Tree298.Legal G S)
+  (he : S.card + r = Fintype.card V) : Tree298.phi G ≤ 5 ^ r
+'Tree298.packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.legal_back {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) {S : Finset V}
+  (h : Tree298.Legal H (Finset.image (⇑e) S)) : Tree298.Legal G S
+'Tree298.legal_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.legal_map {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} (e : G ≃g H) {S : Finset V}
+  (h : Tree298.Legal G S) : Tree298.Legal H (Finset.image (⇑e) S)
+'Tree298.legal_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.phi_le_iso {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} [Fintype V] [Fintype W] (e : G ≃g H) :
+  Tree298.phi G ≤ Tree298.phi H
+'Tree298.phi_le_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.phi_iso {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} [Fintype V] [Fintype W] (e : G ≃g H) :
+  Tree298.phi G = Tree298.phi H
+'Tree298.phi_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.lower_transfer {V : Type} {G : SimpleGraph V} [Fintype V] (n k : ℕ) (h : Fintype.card V = n) (ht : G.IsTree)
+  (hl : k ≤ Tree298.phi G) : ∃ H, H.IsTree ∧ k ≤ Tree298.phi H
+'Tree298.lower_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.small_exists (n : ℕ) (hn : 0 < n) (hs : n ≤ 4) : ∃ G, G.IsTree ∧ Tree298.phi G = 1
+'Tree298.small_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P298.absentEquiv.{u_1} : {α : Type u_1} → [DecidableEq α] → (c : α) → { x // x c = 0 } ≃ ({ i // i ≠ c } → Fin 5) :=
+fun {α} [DecidableEq α] c =>
+  { toFun := fun x i => ↑x ↑i, invFun := fun y => ⟨fun i => if h : i = c then 0 else y ⟨i, h⟩, ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯ }
+'P298.absentEquiv' depends on axioms: [propext, Quot.sound]
+@[reducible] def P298.Present.{u_1} : {α : Type u_1} → α → [Fintype α] → ℕ → Type (max 0 u_1) :=
+fun {α} c [Fintype α] q => { x // 0 < ↑(x c) ∧ ∑ i, ↑(x i) + q ≤ 4 }
+'P298.Present' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P298.Allocation.{u_2} : (α : Type u_2) → [Fintype α] → ℕ → Type (max 0 u_2) :=
+fun α [Fintype α] d => { y // ∑ i, y i = d }
+'P298.Allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.allocation_sum.{u_1} {α : Type u_1} [Fintype α] {d : ℕ} (y : P298.Allocation α d) : ↑y none + ∑ i, ↑y (some i) = d
+'P298.allocation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.entry_le_sum.{u_2} {ι : Type u_2} [Fintype ι] (v : ι → ℕ) (j : ι) : v j ≤ ∑ i, v i
+'P298.entry_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P298.restore.{u_1} : {α : Type u_1} →
+  [DecidableEq α] → (c : α) → [inst : Fintype α] → {q d : ℕ} → d + q = 3 → P298.Allocation α d → P298.Present c q :=
+fun {α} [DecidableEq α] c [Fintype α] {q d} hd y => ⟨fun i => ⟨↑y (some i) + if i = c then 1 else 0, ⋯⟩, ⋯⟩
+'P298.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.restore_bijective.{u_1} {α : Type u_1} [DecidableEq α] (c : α) [Fintype α] {q d : ℕ} (hd : d + q = 3) :
+  Function.Bijective (P298.restore c hd)
+'P298.restore_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.card_present.{u_1} {α : Type u_1} [DecidableEq α] (c : α) [Fintype α] {q : ℕ} (hq : q ≤ 4) :
+  Fintype.card (P298.Present c q) = (Fintype.card α + 3 - q).choose (Fintype.card α)
+'P298.card_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.card_star.{u_1} {α : Type u_1} [DecidableEq α] (c : α) [Fintype α] {q : ℕ} (hq : q ≤ 4) :
+  Fintype.card { x // x c = 0 ∨ ∑ i, ↑(x i) + q ≤ 4 } =
+    5 ^ (Fintype.card α - 1) + (Fintype.card α + 3 - q).choose (Fintype.card α)
+'P298.card_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.card_star_fin {q p : ℕ} (hp : 1 ≤ p) (hq : q ≤ 4) :
+  Fintype.card { x // x ⟨0, hp⟩ = 0 ∨ ∑ i, ↑(x i) + q ≤ 4 } = 5 ^ (p - 1) + (p + 3 - q).choose p
+'P298.card_star_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Tree298.StarV : ℕ → ℕ → Type :=
+fun p q => Fin p × Fin 5 ⊕ Fin q
+'Tree298.StarV' does not depend on any axioms
+def Tree298.pathV : {p q : ℕ} → Fin p → Fin 5 → Tree298.StarV p q :=
+fun {p q} i j => Sum.inl (i, j)
+'Tree298.pathV' does not depend on any axioms
+def Tree298.starParent : {p q : ℕ} → Fin p → Tree298.StarV p q → Tree298.StarV p q :=
+fun {p q} c x =>
+  match x with
+  | Sum.inl (i, j) => if j = 0 then Tree298.pathV c 0 else Tree298.pathV i ⟨↑j - 1, ⋯⟩
+  | Sum.inr val => Tree298.pathV c 0
+'Tree298.starParent' depends on axioms: [propext, Quot.sound]
+def Tree298.starGraph : {p q : ℕ} → Fin p → SimpleGraph (Tree298.StarV p q) :=
+fun {p q} c =>
+  { Adj := fun u v => u ≠ v ∧ (Tree298.starParent c u = v ∨ Tree298.starParent c v = u), symm := ⋯, loopless := ⋯ }
+'Tree298.starGraph' depends on axioms: [propext, Quot.sound]
+Tree298.alongPath {p q : ℕ} (c i : Fin p) (P : Fin 5 → Prop) (h : P 0)
+  (step : ∀ (j k : Fin 5), P j → (Tree298.starGraph c).Adj (Tree298.pathV i j) (Tree298.pathV i k) → P k) (j : Fin 5) :
+  P j
+'Tree298.alongPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.star_connected {p q : ℕ} (c : Fin p) : (Tree298.starGraph c).Connected
+'Tree298.star_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.star_isTree {p q : ℕ} (c : Fin p) : (Tree298.starGraph c).IsTree
+'Tree298.star_isTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.pathBlock : {p q : ℕ} → Fin p → Finset (Tree298.StarV p q) :=
+fun {p q} i => Finset.image (Tree298.pathV i) Finset.univ
+'Tree298.pathBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.pathBlock_card {p q : ℕ} (i : Fin p) : (Tree298.pathBlock i).card = 5
+'Tree298.pathBlock_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.mem_pathBlock {p q : ℕ} (i : Fin p) (j : Fin 5) : Tree298.pathV i j ∈ Tree298.pathBlock i
+'Tree298.mem_pathBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.pathBlock_connected {p q : ℕ} (c i : Fin p) :
+  (SimpleGraph.induce (↑(Tree298.pathBlock i)) (Tree298.starGraph c)).Connected
+'Tree298.pathBlock_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.star_misses {p q : ℕ} (c : Fin p) {R : Finset (Tree298.StarV p q)} (hr : Tree298.Legal (Tree298.starGraph c) R)
+  (i : Fin p) : ∃ j, Tree298.pathV i j ∉ R
+'Tree298.star_misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.starSet : {p q : ℕ} → (Fin p → Fin 5) → Finset (Tree298.StarV p q) :=
+fun {p q} x => (Finset.image (fun i => Tree298.pathV i (x i)) Finset.univ)ᶜ
+'Tree298.starSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.mem_starSet {p q : ℕ} (x : Fin p → Fin 5) (i : Fin p) (j : Fin 5) :
+  Tree298.pathV i j ∈ Tree298.starSet x ↔ j ≠ x i
+'Tree298.mem_starSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.starSet_injective {p q : ℕ} : Function.Injective Tree298.starSet
+'Tree298.starSet_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.starSet_card {p q : ℕ} (x : Fin p → Fin 5) : (Tree298.starSet x).card = Fintype.card (Tree298.StarV p q) - p
+'Tree298.starSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.starSet_maximum {p q : ℕ} (c : Fin p) {x : Fin p → Fin 5}
+  (hs : Tree298.Legal (Tree298.starGraph c) (Tree298.starSet x)) :
+  Tree298.Maximum (Tree298.starGraph c) (Tree298.starSet x)
+'Tree298.starSet_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.starColor : {p q : ℕ} → Fin p → (Fin p → Fin 5) → Tree298.StarV p q → Option (Fin p ⊕ Fin q) :=
+fun {p q} c x x_1 =>
+  match x_1 with
+  | Sum.inl (i, j) => if x c = 0 ∨ x i < j then some (Sum.inl i) else none
+  | Sum.inr t => if x c = 0 then some (Sum.inr t) else none
+'Tree298.starColor' depends on axioms: [propext]
+Tree298.color_parent {p q : ℕ} (c : Fin p) (x : Fin p → Fin 5) (u : Tree298.StarV p q) (hu : u ∈ Tree298.starSet x)
+  (hv : Tree298.starParent c u ∈ Tree298.starSet x) :
+  Tree298.starColor c x u = Tree298.starColor c x (Tree298.starParent c u)
+'Tree298.color_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.star_monoColor {p q : ℕ} (c : Fin p) {x : Fin p → Fin 5} {B : Finset (Tree298.StarV p q)}
+  (hB : B ⊆ Tree298.starSet x) (hconn : (SimpleGraph.induce (↑B) (Tree298.starGraph c)).Connected) :
+  ∃ a, ∀ u ∈ B, Tree298.starColor c x u = a
+'Tree298.star_monoColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.starCore : {p q : ℕ} → (Fin p → Fin 5) → Finset (Tree298.StarV p q) :=
+fun {p q} x =>
+  (Finset.univ.biUnion fun i => Finset.image (Tree298.pathV i) (Finset.Iio (x i))) ∪ Finset.image Sum.inr Finset.univ
+'Tree298.starCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.mem_starCore {p q : ℕ} (x : Fin p → Fin 5) (i : Fin p) (j : Fin 5) :
+  Tree298.pathV i j ∈ Tree298.starCore x ↔ j < x i
+'Tree298.mem_starCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.leaf_starCore {p q : ℕ} (x : Fin p → Fin 5) (t : Fin q) : Sum.inr t ∈ Tree298.starCore x
+'Tree298.leaf_starCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.starCore_card {p q : ℕ} (x : Fin p → Fin 5) : (Tree298.starCore x).card = ∑ i, ↑(x i) + q
+'Tree298.starCore_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.starSet_legal {p q : ℕ} (c : Fin p) {x : Fin p → Fin 5} (hx : x c = 0 ∨ ∑ i, ↑(x i) + q ≤ 4) :
+  Tree298.Legal (Tree298.starGraph c) (Tree298.starSet x)
+'Tree298.starSet_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.star_lower {p q : ℕ} (c : Fin p) (hq : q ≤ 4) : Tree298.value p q ≤ Tree298.phi (Tree298.starGraph c)
+'Tree298.star_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P298.Fringe.piece.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → V → V → Finset V :=
+fun {V} [Fintype V] G z a =>
+  {x | ∃ (ha : a ≠ z) (hx : x ≠ z), (SimpleGraph.induce {t | t ≠ z} G).Reachable ⟨a, ha⟩ ⟨x, hx⟩}
+'P298.Fringe.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P298.Fringe.Legal.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → (V → ℕ) → V → Prop :=
+fun {V} [Fintype V] G w z => ∀ (a : V), a ≠ z → ∑ x ∈ P298.Fringe.piece G z a, w x ≤ 4
+'P298.Fringe.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P298.Fringe.legalSet.{u_1} : {V : Type u_1} → [Fintype V] → SimpleGraph V → (V → ℕ) → Finset V :=
+fun {V} [Fintype V] G w => Finset.filter (P298.Fringe.Legal G w) Finset.univ
+'P298.Fringe.legalSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.mem_piece_of_lt.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (hc : G.Connected) {a x z : V}
+  (hlt : G.dist a x < G.dist a z + G.dist z x) : x ∈ P298.Fringe.piece G z a
+'P298.Fringe.mem_piece_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.diameter_pair.{u_1} {V : Type u_1} {G : SimpleGraph V} (hc : G.Connected) (s : Finset V) (hs : 1 < s.card) :
+  ∃ a ∈ s, ∃ b ∈ s, a ≠ b ∧ ∀ x ∈ s, ∀ y ∈ s, G.dist x y ≤ G.dist a b
+'P298.Fringe.diameter_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.piece_cover.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (hc : G.Connected) {a b : V}
+  (hab : a ≠ b) : P298.Fringe.piece G b a ∪ P298.Fringe.piece G a b = Finset.univ
+'P298.Fringe.piece_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.diameter_overlap.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (hc : G.Connected) {s : Finset V}
+  {a b : V} (ha : a ∈ s) (hb : b ∈ s) (hm : ∀ x ∈ s, ∀ y ∈ s, G.dist x y ≤ G.dist a b) :
+  s \ {a, b} ⊆ P298.Fringe.piece G b a ∩ P298.Fringe.piece G a b
+'P298.Fringe.diameter_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.pair_weight_bound.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {w : V → ℕ} (hc : G.Connected)
+  (hw : ∀ (x : V), 0 < w x) (hs : 1 < (P298.Fringe.legalSet G w).card) : ∑ x, w x + (P298.Fringe.legalSet G w).card ≤ 10
+'P298.Fringe.pair_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.cardinal_bound.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {w : V → ℕ} (ht : G.IsTree)
+  (_hsize : Fintype.card V = 5) (hw : ∀ (x : V), 0 < w x) {A : ℕ} (hW : ∑ x, w x = 5 + A) :
+  (P298.Fringe.legalSet G w).card ≤ 1 + (4 - A)
+'P298.Fringe.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P298.Fringe.loaded_bound.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (ht : G.IsTree)
+  (hsize : Fintype.card V = 5) (load : V → ℕ) :
+  (P298.Fringe.legalSet G fun x => 1 + load x).card ≤ 1 + (4 - ∑ x, load x)
+'P298.Fringe.loaded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.external : {V : Type} → SimpleGraph V → Finset V → V → Finset V :=
+fun {V} G E b => {x ∈ E | ∃ y, G.Adj b ↑y ∧ ∃ (hx : x ∈ E), (SimpleGraph.induce (↑E) G).Reachable y ⟨x, hx⟩}
+'Tree298.Port.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.load : {V : Type} → SimpleGraph V → Finset V → V → ℕ :=
+fun {V} G E b => (Tree298.Port.external G E b).card
+'Tree298.Port.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.weight : {V : Type} → SimpleGraph V → (B : Finset V) → Finset V → ↥B → ℕ :=
+fun {V} G B E b => 1 + Tree298.Port.load G E ↑b
+'Tree298.Port.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.packet : {V : Type} → SimpleGraph V → Finset V → V → Finset V :=
+fun {V} G E b => insert b (Tree298.Port.external G E b)
+'Tree298.Port.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.expanded : {V : Type} → SimpleGraph V → (B : Finset V) → Finset V → Finset ↥B → Finset V :=
+fun {V} G B E C => C.biUnion fun b => Tree298.Port.packet G E ↑b
+'Tree298.Port.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.ext_subset {V : Type} {G : SimpleGraph V} {E : Finset V} (b : V) : Tree298.Port.external G E b ⊆ E
+'Tree298.Port.ext_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.reach_delete {V : Type} {G : SimpleGraph V} {S : Finset V} {u v : ↥S} {a b : V}
+  (hr : (SimpleGraph.induce (↑S) G).Reachable u v) (h : a ∉ S ∨ b ∉ S) : (G.deleteEdges {s(a, b)}).Reachable ↑u ↑v
+'Tree298.Port.reach_delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.unique_port {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) {a b : ↥B} {u v : ↥E} (hau : G.Adj ↑a ↑u)
+  (hbv : G.Adj ↑b ↑v) (hr : (SimpleGraph.induce (↑E) G).Reachable u v) : a = b ∧ u = v
+'Tree298.Port.unique_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.ext_disjoint {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) {a b : ↥B} (hne : a ≠ b) :
+  Disjoint (Tree298.Port.external G E ↑a) (Tree298.Port.external G E ↑b)
+'Tree298.Port.ext_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.packet_disjoint {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) {a b : ↥B} (hne : a ≠ b) :
+  Disjoint (Tree298.Port.packet G E ↑a) (Tree298.Port.packet G E ↑b)
+'Tree298.Port.packet_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.card_expanded {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) (C : Finset ↥B) :
+  (Tree298.Port.expanded G B E C).card = ∑ b ∈ C, Tree298.Port.weight G B E b
+'Tree298.Port.card_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.reach_in {V : Type} {G : SimpleGraph V} {U : Type} {H : SimpleGraph U} (f : H →g G) {u v : U}
+  {T : Finset V} (reach : H.Reachable u v) (h : ∀ (i : U), H.Reachable u i → f i ∈ T) (hu : f u ∈ T) (hv : f v ∈ T) :
+  (SimpleGraph.induce (↑T) G).Reachable ⟨f u, hu⟩ ⟨f v, hv⟩
+'Tree298.Port.reach_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.mem_packet {V : Type} {G : SimpleGraph V} {E : Finset V} (b : V) : b ∈ Tree298.Port.packet G E b
+'Tree298.Port.mem_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.packet_reach {V : Type} {G : SimpleGraph V} {E : Finset V} {b x : V} {T : Finset V}
+  (hx : x ∈ Tree298.Port.packet G E b) (h : Tree298.Port.packet G E b ⊆ T) :
+  (SimpleGraph.induce (↑T) G).Reachable ⟨b, ⋯⟩ ⟨x, ⋯⟩
+'Tree298.Port.packet_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.mem_piece_iff {U : Type} [Fintype U] {H : SimpleGraph U} {a b z : U} :
+  b ∈ P298.Fringe.piece H z a ↔
+    ∃ (ha : a ≠ z) (hb : b ≠ z), (SimpleGraph.induce {t | t ≠ z} H).Reachable ⟨a, ha⟩ ⟨b, hb⟩
+'Tree298.Port.mem_piece_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.core : {V : Type} → SimpleGraph V → (B : Finset V) → ↥B → ↥B → Finset ↥B :=
+fun {V} G B z a => P298.Fringe.piece (SimpleGraph.induce (↑B) G) z a
+'Tree298.Port.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.core_mem {V : Type} {G : SimpleGraph V} {B : Finset V} {z a : ↥B} (ha : a ≠ z) :
+  a ∈ Tree298.Port.core G B z a
+'Tree298.Port.core_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.inside_expanded {V : Type} {G : SimpleGraph V} {B E : Finset V} {C : Finset ↥B} {b : ↥B} (hb : b ∈ C) :
+  Tree298.Port.packet G E ↑b ⊆ Tree298.Port.expanded G B E C
+'Tree298.Port.inside_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.expanded_subset {V : Type} {G : SimpleGraph V} {B E : Finset V} (z a : ↥B) :
+  Tree298.Port.expanded G B E (Tree298.Port.core G B z a) ⊆ E ∪ B.erase ↑z
+'Tree298.Port.expanded_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.expanded_connected {V : Type} {G : SimpleGraph V} {B E : Finset V} {z a : ↥B} (ha : a ≠ z) :
+  (SimpleGraph.induce (↑(Tree298.Port.expanded G B E (Tree298.Port.core G B z a))) G).Connected
+'Tree298.Port.expanded_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.old_legal {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) (z : ↥B) (hs : Tree298.Legal G (E ∪ B.erase ↑z)) :
+  P298.Fringe.Legal (SimpleGraph.induce (↑B) G) (Tree298.Port.weight G B E) z
+'Tree298.Port.old_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.touched : {V : Type} → SimpleGraph V → Finset V → Finset V → Finset V :=
+fun {V} G B E => B.biUnion (Tree298.Port.external G E)
+'Tree298.Port.touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.choices : {V : Type} → SimpleGraph V → (B : Finset V) → Finset V → Finset ↥B :=
+fun {V} G B E => {z | Tree298.Legal G (E ∪ B.erase ↑z)}
+'Tree298.Port.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.mem_choices {V : Type} {G : SimpleGraph V} {B E : Finset V} {z : ↥B} :
+  z ∈ Tree298.Port.choices G B E ↔ Tree298.Legal G (E ∪ B.erase ↑z)
+'Tree298.Port.mem_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.touched_card {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) :
+  (Tree298.Port.touched G B E).card = ∑ b, Tree298.Port.load G E ↑b
+'Tree298.Port.touched_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.old_bound {V : Type} {G : SimpleGraph V} {B E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑B) G).Connected) (hd : Disjoint B E) (hB : B.card = 5) :
+  (Tree298.Port.choices G B E).card ≤ 1 + (4 - (Tree298.Port.touched G B E).card)
+'Tree298.Port.old_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.block : {V : Type} → (Fin 5 ↪ V) → Finset V :=
+fun {V} f => Finset.image (⇑f) Finset.univ
+'Tree298.Port.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.mem_block {V : Type} (f : Fin 5 ↪ V) (i : Fin 5) : f i ∈ Tree298.Port.block f
+'Tree298.Port.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.card_block {V : Type} (f : Fin 5 ↪ V) : (Tree298.Port.block f).card = 5
+'Tree298.Port.card_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.wireAdj : {V : Type} → SimpleGraph V → (Fin 5 ↪ V) → V → V → Prop :=
+fun {V} G f a b =>
+  a ∉ Tree298.Port.block f ∧ b ∉ Tree298.Port.block f ∧ G.Adj a b ∨
+    (a = f 0 ∧ b ∉ Tree298.Port.block f ∧ ∃ t ∈ Tree298.Port.block f, G.Adj t b) ∨
+      (b = f 0 ∧ a ∉ Tree298.Port.block f ∧ ∃ t ∈ Tree298.Port.block f, G.Adj t a) ∨
+        ∃ i j, a = f i ∧ b = f j ∧ (↑i + 1 = ↑j ∨ ↑j + 1 = ↑i)
+'Tree298.Port.wireAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.rewire : {V : Type} → SimpleGraph V → (Fin 5 ↪ V) → SimpleGraph V :=
+fun {V} G f => { Adj := Tree298.Port.wireAdj G f, symm := ⋯, loopless := ⋯ }
+'Tree298.Port.rewire' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.rewire_adj {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {a b : V} :
+  (Tree298.Port.rewire G f).Adj a b ↔ Tree298.Port.wireAdj G f a b
+'Tree298.Port.rewire_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.block_walk {V : Type} (f : Fin 5 ↪ V) {H : SimpleGraph V}
+  (step : ∀ (i j : Fin 5), ↑i + 1 = ↑j → H.Adj (f i) (f j)) : (SimpleGraph.induce (↑(Tree298.Port.block f)) H).Connected
+'Tree298.Port.block_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.wire_step {V : Type} {G : SimpleGraph V} (f : Fin 5 ↪ V) (i j : Fin 5) (h : ↑i + 1 = ↑j) :
+  (Tree298.Port.rewire G f).Adj (f i) (f j)
+'Tree298.Port.wire_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.wire_connected {V : Type} {G : SimpleGraph V} (f : Fin 5 ↪ V) (hc : G.Connected) :
+  (Tree298.Port.rewire G f).Connected
+'Tree298.Port.wire_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.wire_tree {V : Type} {G : SimpleGraph V} (f : Fin 5 ↪ V) [Fintype V] (hG : G.IsTree)
+  (hc : (SimpleGraph.induce (↑(Tree298.Port.block f)) G).Connected) : (Tree298.Port.rewire G f).IsTree
+'Tree298.Port.wire_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.span {V : Type} {G : SimpleGraph V} {D : Finset V} (hD : (SimpleGraph.induce (↑D) G).Connected)
+  {A : Finset V} {a : V} (ha : a ∈ D) (haA : a ∈ A) (step : ∀ u ∈ D, ∀ v ∈ D, G.Adj u v → u ∈ A → v ∈ A) : D ⊆ A
+'Tree298.Port.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.touched_subset {V : Type} {G : SimpleGraph V} {B E : Finset V} : Tree298.Port.touched G B E ⊆ E
+'Tree298.Port.touched_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.touched_of_adj {V : Type} {G : SimpleGraph V} {B E : Finset V} {b v : V} (hb : b ∈ B) (hv : v ∈ E)
+  (he : G.Adj b v) : v ∈ Tree298.Port.touched G B E
+'Tree298.Port.touched_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.touched_adj {V : Type} {G : SimpleGraph V} {B E : Finset V} {u v : V} (hu : u ∈ Tree298.Port.touched G B E)
+  (hv : v ∈ E) (he : G.Adj u v) : v ∈ Tree298.Port.touched G B E
+'Tree298.Port.touched_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.adj_out {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {u v : V} (hu : u ∉ Tree298.Port.block f)
+  (hv : v ∉ Tree298.Port.block f) (he : (Tree298.Port.rewire G f).Adj u v) : G.Adj u v
+'Tree298.Port.adj_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.adj_internal {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {u v : V} (hu : u ∈ Tree298.Port.block f)
+  (h0 : u ≠ f 0) (he : (Tree298.Port.rewire G f).Adj u v) : v ∈ Tree298.Port.block f
+'Tree298.Port.adj_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Port.before : {V : Type} → (Fin 5 ↪ V) → Fin 5 → Finset V :=
+fun {V} f x => Finset.image (⇑f) (Finset.Iio x)
+'Tree298.Port.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.before_mem {V : Type} {f : Fin 5 ↪ V} {i x : Fin 5} : f i ∈ Tree298.Port.before f x ↔ i < x
+'Tree298.Port.before_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.before_subset {V : Type} {f : Fin 5 ↪ V} (x : Fin 5) : Tree298.Port.before f x ⊆ Tree298.Port.block f
+'Tree298.Port.before_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.card_before {V : Type} (f : Fin 5 ↪ V) (x : Fin 5) : (Tree298.Port.before f x).card = ↑x
+'Tree298.Port.card_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.prefix_closed {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {E : Finset V}
+  (hd : Disjoint (Tree298.Port.block f) E) {x : Fin 5} (hx : 0 < x) {u v : V}
+  (hv : v ∈ E ∪ (Tree298.Port.block f).erase (f x)) (he : (Tree298.Port.rewire G f).Adj u v)
+  (hu : u ∈ Tree298.Port.before f x ∪ Tree298.Port.touched G (Tree298.Port.block f) E) :
+  v ∈ Tree298.Port.before f x ∪ Tree298.Port.touched G (Tree298.Port.block f) E
+'Tree298.Port.prefix_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.rewire_legal {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {E : Finset V} (hE : Tree298.Legal G E)
+  (hd : Disjoint (Tree298.Port.block f) E) (x : Fin 5)
+  (hx : x = 0 ∨ ↑x + (Tree298.Port.touched G (Tree298.Port.block f) E).card ≤ 4) :
+  Tree298.Legal (Tree298.Port.rewire G f) (E ∪ (Tree298.Port.block f).erase (f x))
+'Tree298.Port.rewire_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.wire_lower {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {E : Finset V} (hE : Tree298.Legal G E)
+  (hd : Disjoint (Tree298.Port.block f) E) :
+  1 + (4 - (Tree298.Port.touched G (Tree298.Port.block f) E).card) ≤
+    (Tree298.Port.choices (Tree298.Port.rewire G f) (Tree298.Port.block f) E).card
+'Tree298.Port.wire_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Port.choices_le {V : Type} {G : SimpleGraph V} {f : Fin 5 ↪ V} {E : Finset V} (ht : G.IsTree)
+  (hc : (SimpleGraph.induce (↑(Tree298.Port.block f)) G).Connected) (hd : Disjoint (Tree298.Port.block f) E) :
+  (Tree298.Port.choices G (Tree298.Port.block f) E).card ≤
+    (Tree298.Port.choices (Tree298.Port.rewire G f) (Tree298.Port.block f) E).card
+'Tree298.Port.choices_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Sep : {V : Type} → {p : ℕ} → (Fin p → Fin 5 ↪ V) → Prop :=
+fun {V} {p} f => Pairwise fun i j => Disjoint (Tree298.Port.block (f i)) (Tree298.Port.block (f j))
+'Tree298.Sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.kept : {V : Type} → [Fintype V] → {p : ℕ} → (Fin p → Fin 5 ↪ V) → (Fin p → Fin 5) → Finset V :=
+fun {V} [Fintype V] {p} f x => (Finset.image (fun i => (f i) (x i)) Finset.univ)ᶜ
+'Tree298.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.codes : {V : Type} → [Fintype V] → {p : ℕ} → (Fin p → Fin 5 ↪ V) → SimpleGraph V → Finset (Fin p → Fin 5) :=
+fun {V} [Fintype V] {p} f G => {x | Tree298.Legal G (Tree298.kept f x)}
+'Tree298.codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.code_iff {V : Type} [Fintype V] {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (x : Fin p → Fin 5) :
+  x ∈ Tree298.codes f G ↔ Tree298.Legal G (Tree298.kept f x)
+'Tree298.code_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.get_code {V : Type} [Fintype V] {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (hd : Tree298.Sep f)
+  (hc : ∀ (i : Fin p), (SimpleGraph.induce (↑(Tree298.Port.block (f i))) G).Connected) (S : Finset V)
+  (hs : Tree298.Legal G S) (he : S.card + p = Fintype.card V) : Tree298.phi G ≤ (Tree298.codes f G).card
+'Tree298.get_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.outside : {V : Type} → [Fintype V] → {p : ℕ} → (Fin p → Fin 5 ↪ V) → (Fin p → Fin 5) → Fin p → Finset V :=
+fun {V} [Fintype V] {p} f x i => Tree298.kept f x \ Tree298.Port.block (f i)
+'Tree298.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.split_kept {V : Type} [Fintype V] {p : ℕ} (f : Fin p → Fin 5 ↪ V) (hd : Tree298.Sep f) (x : Fin p → Fin 5)
+  (i : Fin p) : Tree298.kept f x = Tree298.outside f x i ∪ (Tree298.Port.block (f i)).erase ((f i) (x i))
+'Tree298.split_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.outside_eq {V : Type} [Fintype V] {p : ℕ} (f : Fin p → Fin 5 ↪ V) {x y : Fin p → Fin 5} {i : Fin p}
+  (h : ∀ (j : Fin p), j ≠ i → x j = y j) : Tree298.outside f x i = Tree298.outside f y i
+'Tree298.outside_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.holeEquiv : {V : Type} → (f : Fin 5 ↪ V) → Fin 5 ≃ ↥(Tree298.Port.block f) :=
+fun {V} f => Equiv.ofBijective (fun i => ⟨f i, ⋯⟩) ⋯
+'Tree298.holeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.injOn_of_card {α : Type} {s t : Finset α} (h : s.card ≤ t.card) : ∃ g, Set.MapsTo g ↑s ↑t ∧ Set.InjOn g ↑s
+'Tree298.injOn_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.code_mono {V : Type} {G : SimpleGraph V} [Fintype V] {p : ℕ} (f : Fin p → Fin 5 ↪ V) (i : Fin p)
+  (hd : Tree298.Sep f) (ht : G.IsTree) (hc : (SimpleGraph.induce (↑(Tree298.Port.block (f i))) G).Connected) :
+  (Tree298.codes f G).card ≤ (Tree298.codes f (Tree298.Port.rewire G (f i))).card
+'Tree298.code_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Wired : {V : Type} → {p : ℕ} → (Fin p → Fin 5 ↪ V) → SimpleGraph V → Fin p → Prop :=
+fun {V} {p} f G i =>
+  (∀ (a b : Fin 5), ↑a + 1 = ↑b → G.Adj ((f i) a) ((f i) b)) ∧
+    ∀ (j : Fin 5) (v : V), G.Adj ((f i) j) v → v ∉ Tree298.Port.block (f i) → j = 0
+'Tree298.Wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.wired_here {V : Type} {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (i : Fin p) :
+  Tree298.Wired f (Tree298.Port.rewire G (f i)) i
+'Tree298.wired_here' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.wired_else {V : Type} {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (hd : Tree298.Sep f) {i k : Fin p}
+  (hki : k ≠ i) (h : Tree298.Wired f G k) : Tree298.Wired f (Tree298.Port.rewire G (f i)) k
+'Tree298.wired_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.keep_blocks {V : Type} {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (hd : Tree298.Sep f) (i : Fin p)
+  (hc : ∀ (k : Fin p), (SimpleGraph.induce (↑(Tree298.Port.block (f k))) G).Connected) (k : Fin p) :
+  (SimpleGraph.induce (↑(Tree298.Port.block (f k))) (Tree298.Port.rewire G (f i))).Connected
+'Tree298.keep_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.label_blocks {V : Type} {p : ℕ} (B : Fin p → Finset V) (hb : ∀ (i : Fin p), (B i).card = 5) :
+  ∃ f, ∀ (i : Fin p), Tree298.Port.block (f i) = B i
+'Tree298.label_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.normalize_all {V : Type} [Fintype V] {p : ℕ} {G : SimpleGraph V} (f : Fin p → Fin 5 ↪ V) (hd : Tree298.Sep f)
+  (ht : G.IsTree) (hc : ∀ (i : Fin p), (SimpleGraph.induce (↑(Tree298.Port.block (f i))) G).Connected)
+  (mono :
+    ∀ {H : SimpleGraph V} (i : Fin p),
+      H.IsTree →
+        (SimpleGraph.induce (↑(Tree298.Port.block (f i))) H).Connected →
+          (Tree298.codes f H).card ≤ (Tree298.codes f (Tree298.Port.rewire H (f i))).card)
+  (s : Finset (Fin p)) :
+  ∃ H,
+    H.IsTree ∧
+      (∀ (i : Fin p), (SimpleGraph.induce (↑(Tree298.Port.block (f i))) H).Connected) ∧
+        (∀ i ∈ s, Tree298.Wired f H i) ∧ (Tree298.codes f G).card ≤ (Tree298.codes f H).card
+'Tree298.normalize_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.reduce_tree {V : Type} [Fintype V] {p q : ℕ} {G : SimpleGraph V} (ht : G.IsTree)
+  (hcard : Fintype.card V = 5 * p + q) (hq : q ≤ 4) (hp : 0 < p)
+  (full :
+    ∀ (g : Fin p → Fin 5 ↪ V),
+      Tree298.Sep g →
+        (∀ (i : Fin p), (SimpleGraph.induce (↑(Tree298.Port.block (g i))) G).Connected) →
+          (Tree298.codes g G).card ≤ Tree298.value p q) :
+  Tree298.phi G ≤ Tree298.value p q
+'Tree298.reduce_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.equality_from_upper
+  (hu :
+    ∀ (p q : ℕ), 0 < p → q ≤ 4 → ∀ (G : SimpleGraph (Fin (5 * p + q))), G.IsTree → Tree298.phi G ≤ Tree298.value p q) :
+  Tree298.Claim
+'Tree298.equality_from_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.shift : {V : Type} → SimpleGraph V → V → V → SimpleGraph V :=
+fun {V} G u v =>
+  {
+    Adj := fun x y =>
+      x = u ∧ y = v ∧ u ≠ v ∨
+        x = v ∧ y = u ∧ u ≠ v ∨ x ≠ v ∧ y ≠ v ∧ G.Adj x y ∨ x = u ∧ y ≠ u ∧ G.Adj v y ∨ y = u ∧ x ≠ u ∧ G.Adj v x,
+    symm := ⋯, loopless := ⋯ }
+'Tree298.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_adj {V : Type} {G : SimpleGraph V} {u v : V} (x y : V) :
+  (Tree298.shift G u v).Adj x y ↔
+    x = u ∧ y = v ∧ u ≠ v ∨
+      x = v ∧ y = u ∧ u ≠ v ∨ x ≠ v ∧ y ≠ v ∧ G.Adj x y ∨ x = u ∧ y ≠ u ∧ G.Adj v y ∨ y = u ∧ x ≠ u ∧ G.Adj v x
+'Tree298.shift_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_keep {V : Type} {G : SimpleGraph V} {u v : V} (h : G.Adj u v) : (Tree298.shift G u v).Adj u v
+'Tree298.shift_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_leaf {V : Type} {G : SimpleGraph V} {u v : V} (h : G.Adj u v) (x : V) :
+  (Tree298.shift G u v).Adj v x ↔ x = u
+'Tree298.shift_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_center {V : Type} {G : SimpleGraph V} {u v : V} (h : G.Adj u v) (x : V) :
+  (Tree298.shift G u v).Adj u x ↔ G.Adj u x ∨ x ≠ u ∧ G.Adj v x
+'Tree298.shift_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_outside {V : Type} {G : SimpleGraph V} {u v : V} (x y : V) (hx : x ≠ u) (hy : y ≠ u) (hx' : x ≠ v)
+  (hy' : y ≠ v) : (Tree298.shift G u v).Adj x y ↔ G.Adj x y
+'Tree298.shift_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_connected {V : Type} {G : SimpleGraph V} {u v : V} (hG : G.Connected) (h : G.Adj u v) :
+  (Tree298.shift G u v).Connected
+'Tree298.shift_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_tree {V : Type} {G : SimpleGraph V} {u v : V} [Fintype V] (hG : G.IsTree) (h : G.Adj u v) :
+  (Tree298.shift G u v).IsTree
+'Tree298.shift_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Feasible : {V : Type} → SimpleGraph V → (V → ℕ) → (V → Fin 5) → Prop :=
+fun {V} G a x =>
+  ∀ (C : Finset V), (SimpleGraph.induce (↑C) G).Connected → (∀ i ∈ C, 0 < ↑(x i)) → ∑ i ∈ C, (↑(x i) + a i) ≤ 4
+'Tree298.Feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.vectors : {V : Type} → [Fintype V] → SimpleGraph V → (V → ℕ) → Finset (V → Fin 5) :=
+fun {V} [Fintype V] G a => Finset.filter (Tree298.Feasible G a) Finset.univ
+'Tree298.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.mem_vectors {V : Type} {G : SimpleGraph V} [Fintype V] {a : V → ℕ} {x : V → Fin 5} :
+  x ∈ Tree298.vectors G a ↔ Tree298.Feasible G a x
+'Tree298.mem_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.shiftLoad : {V : Type} → (V → ℕ) → V → V → V → ℕ :=
+fun {V} a u v i => if i = u then a u + a v else if i = v then 0 else a i
+'Tree298.shiftLoad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.side_exists {V : Type} (G : SimpleGraph V) (o : Finset V) (u : V) :
+  ∃ S ⊆ o, (SimpleGraph.induce (↑(insert u S)) G).Connected ∧ ∀ i ∈ insert u S, ∀ j ∈ o, G.Adj i j → j ∈ S
+'Tree298.Moving.side_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Moving.side : {V : Type} → SimpleGraph V → Finset V → V → Finset V :=
+fun {V} G o u => ⋯.choose
+'Tree298.Moving.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.side_spec {V : Type} (G : SimpleGraph V) (o : Finset V) (u : V) :
+  Tree298.Moving.side G o u ⊆ o ∧
+    (SimpleGraph.induce (↑(insert u (Tree298.Moving.side G o u))) G).Connected ∧
+      ∀ i ∈ insert u (Tree298.Moving.side G o u), ∀ j ∈ o, G.Adj i j → j ∈ Tree298.Moving.side G o u
+'Tree298.Moving.side_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Moving.outside : {V : Type} → [Fintype V] → (V → Fin 5) → V → V → Finset V :=
+fun {V} [Fintype V] x u v => {i | i ≠ u ∧ i ≠ v ∧ 0 < ↑(x i)}
+'Tree298.Moving.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.mem_outside {V : Type} {u v : V} [Fintype V] {x : V → Fin 5} {i : V} :
+  i ∈ Tree298.Moving.outside x u v ↔ i ≠ u ∧ i ≠ v ∧ 0 < ↑(x i)
+'Tree298.Moving.mem_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.outside_swap {V : Type} [Fintype V] (x : V → Fin 5) (u v : V) :
+  Tree298.Moving.outside x u v = Tree298.Moving.outside x v u
+'Tree298.Moving.outside_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Moving.load : {V : Type} → [Fintype V] → SimpleGraph V → (V → ℕ) → (V → Fin 5) → V → V → ℕ :=
+fun {V} [Fintype V] G a x u v => a u + ∑ i ∈ Tree298.Moving.side G (Tree298.Moving.outside x u v) u, (↑(x i) + a i)
+'Tree298.Moving.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.side_bound {V : Type} {G : SimpleGraph V} [Fintype V] {a : V → ℕ} {x : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (u v : V) (hu : 0 < ↑(x u)) : ↑(x u) + Tree298.Moving.load G a x u v ≤ 4
+'Tree298.Moving.side_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.load_congr {V : Type} {G : SimpleGraph V} {u v : V} [Fintype V] {a : V → ℕ} {x y : V → Fin 5}
+  (h : ∀ (i : V), i ≠ u → i ≠ v → x i = y i) : Tree298.Moving.load G a x u v = Tree298.Moving.load G a y u v
+'Tree298.Moving.load_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.covered {V : Type} {G : SimpleGraph V} {u v : V} {o C : Finset V} (h : G.Adj u v)
+  (hc : (SimpleGraph.induce (↑C) (Tree298.shift G u v)).Connected) (hu : u ∈ C)
+  (hout : ∀ i ∈ C, i ≠ u → i ≠ v → i ∈ o) : (C.erase u).erase v ⊆ Tree298.Moving.side G o u ∪ Tree298.Moving.side G o v
+'Tree298.Moving.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.two_live {V : Type} {G : SimpleGraph V} {u v : V} [Fintype V] {a : V → ℕ} {x : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (h : G.Adj u v) (hu : 0 < ↑(x u)) (hv : 0 < ↑(x v)) :
+  ↑(x u) + a u + (↑(x v) + a v) +
+      ∑
+        i ∈
+          Tree298.Moving.side G (Tree298.Moving.outside x u v) u ∪
+            Tree298.Moving.side G (Tree298.Moving.outside x u v) v,
+        (↑(x i) + a i) ≤
+    4
+'Tree298.Moving.two_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.only_leaf {V : Type} {G : SimpleGraph V} {u v : V} {C : Finset V} (h : G.Adj u v)
+  (hc : (SimpleGraph.induce (↑C) (Tree298.shift G u v)).Connected) (hu : u ∉ C) (hv : v ∈ C) : C = {v}
+'Tree298.Moving.only_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.same_outside {V : Type} {G : SimpleGraph V} {u v : V} {C : Finset V}
+  (hc : (SimpleGraph.induce (↑C) (Tree298.shift G u v)).Connected) (hu : u ∉ C) (hv : v ∉ C) :
+  (SimpleGraph.induce (↑C) G).Connected
+'Tree298.Moving.same_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Moving.Codes : {V : Type} →
+  [Fintype V] → SimpleGraph V → (V → ℕ) → V → V → (V → Fin 5) → (V → Fin 5) → Prop :=
+fun {V} [Fintype V] G a u v x y =>
+  (∀ (i : V), i ≠ u → i ≠ v → y i = x i) ∧
+    (↑(y u), ↑(y v)) = Tree298.send (Tree298.Moving.load G a x u v) (Tree298.Moving.load G a x v u) ↑(x u) ↑(x v)
+'Tree298.Moving.Codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.codes_exists {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} {a : V → ℕ} {x : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (h : G.Adj u v) : ∃ y, Tree298.Moving.Codes G a u v x y
+'Tree298.Moving.codes_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.decode {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} {a : V → ℕ} {x y z : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (hf' : Tree298.Feasible G a z) (hc : Tree298.Moving.Codes G a u v x y)
+  (hc' : Tree298.Moving.Codes G a u v z y) : x = z
+'Tree298.Moving.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.center_bound {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} {a : V → ℕ} {x y : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (h : G.Adj u v) (hc : Tree298.Moving.Codes G a u v x y) (hy : 0 < ↑(y u)) :
+  ↑(y u) + ↑(y v) + a u + a v +
+      ∑
+        i ∈
+          Tree298.Moving.side G (Tree298.Moving.outside x u v) u ∪
+            Tree298.Moving.side G (Tree298.Moving.outside x u v) v,
+        (↑(x i) + a i) ≤
+    4
+'Tree298.Moving.center_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.codes_feasible {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} {a : V → ℕ} {x y : V → Fin 5}
+  (hf : Tree298.Feasible G a x) (h : G.Adj u v) (hc : Tree298.Moving.Codes G a u v x y) :
+  Tree298.Feasible (Tree298.shift G u v) (Tree298.shiftLoad a u v) y
+'Tree298.Moving.codes_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shift_le {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} (a : V → ℕ) (h : G.Adj u v) :
+  (Tree298.vectors G a).card ≤ (Tree298.vectors (Tree298.shift G u v) (Tree298.shiftLoad a u v)).card
+'Tree298.shift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.shiftLoad_sum {V : Type} [Fintype V] {u v : V} (a : V → ℕ) (hne : u ≠ v) :
+  ∑ i, Tree298.shiftLoad a u v i = ∑ i, a i
+'Tree298.shiftLoad_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Moving.Progress : {V : Type} → SimpleGraph V → (V → ℕ) → V → V → Prop :=
+fun {V} G a u v => G.Adj u v ∧ (0 < a v ∨ ∃ z, G.Adj v z ∧ z ≠ u ∧ ¬G.Adj u z)
+'Tree298.Moving.Progress' does not depend on any axioms
+def Tree298.Moving.score : {V : Type} → [Fintype V] → SimpleGraph V → (V → ℕ) → V → ℕ :=
+fun {V} [Fintype V] G a u => (G.neighborFinset u).card + a u
+'Tree298.Moving.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.score_le {V : Type} [Fintype V] (G : SimpleGraph V) (a : V → ℕ) (u : V) :
+  Tree298.Moving.score G a u ≤ Fintype.card V + ∑ i, a i
+'Tree298.Moving.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.score_lt {V : Type} [Fintype V] {G : SimpleGraph V} {u v : V} {a : V → ℕ}
+  (hp : Tree298.Moving.Progress G a u v) :
+  Tree298.Moving.score G a u < Tree298.Moving.score (Tree298.shift G u v) (Tree298.shiftLoad a u v) u
+'Tree298.Moving.score_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.terminal {V : Type} {G : SimpleGraph V} {u : V} {a : V → ℕ} (hG : G.Connected)
+  (hp : ¬∃ v, Tree298.Moving.Progress G a u v) (i : V) : i ≠ u → G.Adj u i ∧ a i = 0
+'Tree298.Moving.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.terminal_count {V : Type} [Fintype V] {G : SimpleGraph V} (u : V) {a : V → ℕ} {q : ℕ} (ha : ∑ i, a i = q)
+  (hq : q ≤ 4) (ht : ∀ (i : V), i ≠ u → G.Adj u i ∧ a i = 0) :
+  (Tree298.vectors G a).card ≤ 5 ^ (Fintype.card V - 1) + (Fintype.card V + 3 - q).choose (Fintype.card V)
+'Tree298.Moving.terminal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Moving.concentrate {V : Type} [Fintype V] {G : SimpleGraph V} (u : V) (hG : G.IsTree) (a : V → ℕ) {q : ℕ}
+  (ha : ∑ i, a i = q) (hq : q ≤ 4) :
+  (Tree298.vectors G a).card ≤ 5 ^ (Fintype.card V - 1) + (Fintype.card V + 3 - q).choose (Fintype.card V)
+'Tree298.Moving.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.vectors_le {V : Type} [Fintype V] {G : SimpleGraph V} (hG : G.IsTree) (a : V → ℕ) {q : ℕ} (ha : ∑ i, a i = q)
+  (hq : q ≤ 4) :
+  (Tree298.vectors G a).card ≤ 5 ^ (Fintype.card V - 1) + (Fintype.card V + 3 - q).choose (Fintype.card V)
+'Tree298.vectors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.prop_walk {V : Type} {G : SimpleGraph V} {P : V → Prop} (hs : ∀ (u v : V), G.Adj u v → P u → P v) {u v : V}
+  (hr : G.Reachable u v) (hu : P u) : P v
+'Tree298.Cell.prop_walk' does not depend on any axioms
+def Tree298.Cell.Grows : {V : Type} → SimpleGraph V → Finset V → V → Prop :=
+fun {V} G S r => r ∈ S ∧ ∀ (P : V → Prop), P r → (∀ u ∈ S, ∀ v ∈ S, G.Adj u v → P u → P v) → ∀ v ∈ S, P v
+'Tree298.Cell.Grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Grows.connected {V : Type} {G : SimpleGraph V} {S : Finset V} {r : V} (h : Tree298.Cell.Grows G S r) :
+  (SimpleGraph.induce (↑S) G).Connected
+'Tree298.Cell.Grows.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Tree298.Cell.Good {V : Type} {p : ℕ} (G : SimpleGraph V) (f : Fin p → Fin 5 ↪ V) (B : Fin p → Finset V) : Prop
+number of parameters: 5
+fields:
+  Tree298.Cell.Good.ext : ∀ (i j : Fin p) (k : Fin 5), (f j) k ∉ B i
+  Tree298.Cell.Good.sep : ∀ (i j : Fin p), i ≠ j → ∀ v ∈ B i, v ∉ B j
+  Tree298.Cell.Good.conn : ∀ (i : Fin p), Tree298.Cell.Grows G (insert ((f i) 0) (B i)) ((f i) 0)
+constructor:
+  Tree298.Cell.Good.mk {V : Type} {p : ℕ} {G : SimpleGraph V} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+    (ext : ∀ (i j : Fin p) (k : Fin 5), (f j) k ∉ B i) (sep : ∀ (i j : Fin p), i ≠ j → ∀ v ∈ B i, v ∉ B j)
+    (conn : ∀ (i : Fin p), Tree298.Cell.Grows G (insert ((f i) 0) (B i)) ((f i) 0)) : Tree298.Cell.Good G f B
+'Tree298.Cell.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.empty_good {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} :
+  Tree298.Cell.Good G f fun x => ∅
+'Tree298.Cell.empty_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.extend {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (h : Tree298.Cell.Good G f B) {i : Fin p} {u v : V} (hu : u ∈ insert ((f i) 0) (B i)) (he : G.Adj u v)
+  (hv : ∀ (j : Fin p), v ∉ B j) (hf : ∀ (j : Fin p) (k : Fin 5), (f j) k ≠ v) :
+  Tree298.Cell.Good G f (Function.update B i (insert v (B i)))
+'Tree298.Cell.Good.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Cell.Owns : {V : Type} → {p : ℕ} → (Fin p → Fin 5 ↪ V) → (Fin p → Finset V) → Fin p → V → Prop :=
+fun {V} {p} f B i v => v ∈ B i ∨ v ∈ Set.range ⇑(f i)
+'Tree298.Cell.Owns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.port_of_exit {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (hport : ∀ (i : Fin p) (j : Fin 5) (v : V), G.Adj ((f i) j) v → v ∉ Set.range ⇑(f i) → j = 0) {i : Fin p} {u v : V}
+  (hu : Tree298.Cell.Owns f B i u) (he : G.Adj u v) (hv : ¬Tree298.Cell.Owns f B i v) : u ∈ insert ((f i) 0) (B i)
+'Tree298.Cell.port_of_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.fill {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} [Fintype V] (hp : 0 < p)
+  (hG : G.Connected) (hport : ∀ (i : Fin p) (j : Fin 5) (v : V), G.Adj ((f i) j) v → v ∉ Set.range ⇑(f i) → j = 0) :
+  ∃ B, Tree298.Cell.Good G f B ∧ ∀ (v : V), ∃ i, Tree298.Cell.Owns f B i v
+'Tree298.Cell.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.unique {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (h : Tree298.Cell.Good G f B) (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j))) {u : V}
+  {i j : Fin p} (hi : Tree298.Cell.Owns f B i u) (hj : Tree298.Cell.Owns f B j u) : i = j
+'Tree298.Cell.Good.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Cell.graph : {V : Type} →
+  {p : ℕ} → SimpleGraph V → (Fin p → Fin 5 ↪ V) → (Fin p → Finset V) → SimpleGraph (Fin p) :=
+fun {V} {p} G f B =>
+  { Adj := fun i j => i ≠ j ∧ ∃ u ∈ insert ((f i) 0) (B i), ∃ v ∈ insert ((f j) 0) (B j), G.Adj u v, symm := ⋯,
+    loopless := ⋯ }
+'Tree298.Cell.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.connected {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (hg : Tree298.Cell.Good G f B) (hp : 0 < p) (hG : G.Connected)
+  (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j)))
+  (hport : ∀ (i : Fin p) (j : Fin 5) (v : V), G.Adj ((f i) j) v → v ∉ Set.range ⇑(f i) → j = 0)
+  (hcov : ∀ (v : V), ∃ i, Tree298.Cell.Owns f B i v) : (Tree298.Cell.graph G f B).Connected
+'Tree298.Cell.Good.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.Cell.piece : {V : Type} →
+  {p : ℕ} → (Fin p → Fin 5 ↪ V) → (Fin p → Finset V) → (Fin p → Finset (Fin 5)) → Fin p → Finset V :=
+fun {V} {p} f B s i => Finset.image (⇑(f i)) (s i) ∪ B i
+'Tree298.Cell.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.owns_piece {V : Type} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V} {s : Fin p → Finset (Fin 5)}
+  {i : Fin p} {u : V} (hu : u ∈ Tree298.Cell.piece f B s i) : Tree298.Cell.Owns f B i u
+'Tree298.Cell.owns_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.sum_card {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (hg : Tree298.Cell.Good G f B) (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j)))
+  (s : Fin p → Finset (Fin 5)) (C : Finset (Fin p)) :
+  (C.biUnion (Tree298.Cell.piece f B s)).card = ∑ i ∈ C, ((s i).card + (B i).card)
+'Tree298.Cell.Good.sum_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.total {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  [Fintype V] {q : ℕ} (hg : Tree298.Cell.Good G f B) (hcard : Fintype.card V = 5 * p + q)
+  (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j)))
+  (hcov : ∀ (v : V), ∃ i, Tree298.Cell.Owns f B i v) : ∑ i, (B i).card = q
+'Tree298.Cell.Good.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.head_sub {V : Type} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V} {x : Fin p → Fin 5} {i : Fin p}
+  (hi : x i ≠ 0) : insert ((f i) 0) (B i) ⊆ Tree298.Cell.piece f B (fun a => Finset.Iio (x a)) i
+'Tree298.Cell.head_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.prefix_grows {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (hg : Tree298.Cell.Good G f B) (hstep : ∀ (i : Fin p) (a b : Fin 5), ↑a + 1 = ↑b → G.Adj ((f i) a) ((f i) b))
+  {x : Fin p → Fin 5} {i : Fin p} (hi : x i ≠ 0) :
+  Tree298.Cell.Grows G (Tree298.Cell.piece f B (fun a => Finset.Iio (x a)) i) ((f i) 0)
+'Tree298.Cell.Good.prefix_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.lift_connected {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  (hg : Tree298.Cell.Good G f B) (hstep : ∀ (i : Fin p) (a b : Fin 5), ↑a + 1 = ↑b → G.Adj ((f i) a) ((f i) b))
+  {T : SimpleGraph (Fin p)} (ht : T ≤ Tree298.Cell.graph G f B) {x : Fin p → Fin 5} {C : Finset (Fin p)}
+  (hlive : ∀ i ∈ C, x i ≠ 0) (hC : (SimpleGraph.induce (↑C) T).Connected) :
+  (SimpleGraph.induce (↑(C.biUnion (Tree298.Cell.piece f B fun i => Finset.Iio (x i)))) G).Connected
+'Tree298.Cell.Good.lift_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.Cell.Good.lift_subset {V : Type} {G : SimpleGraph V} {p : ℕ} {f : Fin p → Fin 5 ↪ V} {B : Fin p → Finset V}
+  [Fintype V] (hg : Tree298.Cell.Good G f B)
+  (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j))) (x : Fin p → Fin 5)
+  (C : Finset (Fin p)) :
+  C.biUnion (Tree298.Cell.piece f B fun i => Finset.Iio (x i)) ⊆ (Finset.image (fun i => (f i) (x i)) Finset.univ)ᶜ
+'Tree298.Cell.Good.lift_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.quotient_exists {V : Type} [Fintype V] {p q : ℕ} (hp : 0 < p) (hcard : Fintype.card V = 5 * p + q)
+  {G : SimpleGraph V} (ht : G.IsTree) (f : Fin p → Fin 5 ↪ V)
+  (hdis : ∀ (i j : Fin p), i ≠ j → Disjoint (Set.range ⇑(f i)) (Set.range ⇑(f j)))
+  (hstep : ∀ (i : Fin p) (a b : Fin 5), ↑a + 1 = ↑b → G.Adj ((f i) a) ((f i) b))
+  (hport : ∀ (i : Fin p) (j : Fin 5) (v : V), G.Adj ((f i) j) v → v ∉ Set.range ⇑(f i) → j = 0) :
+  ∃ T a,
+    T.IsTree ∧
+      ∑ i, a i = q ∧
+        ∀ (x : Fin p → Fin 5),
+          Tree298.Legal G (Finset.image (fun i => (f i) (x i)) Finset.univ)ᶜ →
+            ∀ (C : Finset (Fin p)),
+              (∀ i ∈ C, x i ≠ 0) → (SimpleGraph.induce (↑C) T).Connected → ∑ i ∈ C, (↑(x i) + a i) ≤ 4
+'Tree298.quotient_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.residues :
+  (∀ q ≤ 4, Tree298.value 0 q = 1) ∧
+    (∀ q ≤ 4, Tree298.value 1 q = 5 - q) ∧
+      ∀ (p : ℕ),
+        1 ≤ p →
+          6 ∣ (p + 1) * (p + 2) * (p + 3) ∧
+            2 ∣ (p + 1) * (p + 2) ∧
+              Tree298.value p 0 = 5 ^ (p - 1) + (p + 1) * (p + 2) * (p + 3) / 6 ∧
+                Tree298.value p 1 = 5 ^ (p - 1) + (p + 1) * (p + 2) / 2 ∧
+                  Tree298.value p 2 = 5 ^ (p - 1) + (p + 1) ∧
+                    Tree298.value p 3 = 5 ^ (p - 1) + 1 ∧ Tree298.value p 4 = 5 ^ (p - 1)
+'Tree298.residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.upper {V : Type} [Fintype V] {p q : ℕ} (hp : 0 < p) (hq : q ≤ 4) (hcard : Fintype.card V = 5 * p + q)
+  {G : SimpleGraph V} (ht : G.IsTree) : Tree298.phi G ≤ Tree298.value p q
+'Tree298.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.extremal : Tree298.Claim
+'Tree298.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.realizes {p q : ℕ} (c : Fin p) (hq : q ≤ 4) :
+  (Tree298.starGraph c).IsTree ∧ Tree298.phi (Tree298.starGraph c) = Tree298.value p q
+'Tree298.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.WitnessClaim : Prop :=
+∀ {p q : ℕ} (c : Fin p), q ≤ 4 → (Tree298.starGraph c).IsTree ∧ Tree298.phi (Tree298.starGraph c) = Tree298.value p q
+'Tree298.WitnessClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Tree298.FormulaClaim : Prop :=
+(∀ q ≤ 4, Tree298.value 0 q = 1) ∧
+  (∀ q ≤ 4, Tree298.value 1 q = 5 - q) ∧
+    ∀ (p : ℕ),
+      1 ≤ p →
+        6 ∣ (p + 1) * (p + 2) * (p + 3) ∧
+          2 ∣ (p + 1) * (p + 2) ∧
+            Tree298.value p 0 = 5 ^ (p - 1) + (p + 1) * (p + 2) * (p + 3) / 6 ∧
+              Tree298.value p 1 = 5 ^ (p - 1) + (p + 1) * (p + 2) / 2 ∧
+                Tree298.value p 2 = 5 ^ (p - 1) + (p + 1) ∧
+                  Tree298.value p 3 = 5 ^ (p - 1) + 1 ∧ Tree298.value p 4 = 5 ^ (p - 1)
+'Tree298.FormulaClaim' depends on axioms: [propext]
+Tree298.witness : Tree298.WitnessClaim
+'Tree298.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tree298.formulas : Tree298.FormulaClaim
+'Tree298.formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited 220 declarations
+replaying Target exit=0
+replaying Wire exit=0
+replaying Packing exit=0
+replaying RewriteTree exit=0
+replaying Fringe exit=0
+replaying Port exit=0
+replaying Encode exit=0
+replaying Normalize exit=0
+replaying Under exit=0
+replaying Transport exit=0
+replaying Count exit=0
+replaying Construction exit=0
+replaying Iterate exit=0
+replaying Rewire exit=0
+replaying Fiber exit=0
+replaying Compare exit=0
+replaying Quotient exit=0
+replaying ShiftGraph exit=0
+replaying LocalBounds exit=0
+replaying ShiftSide exit=0
+replaying ShiftCover exit=0
+replaying Shift exit=0
+replaying Star exit=0
+replaying Residues exit=0
+replaying Extremal exit=0
+replaying Report exit=0
+replaying Audit exit=0
+PASS 27 modules

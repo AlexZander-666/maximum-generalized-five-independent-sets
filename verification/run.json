@@ -1,0 +1,133 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "203d86bdd63fdfff507df8f08a409935cfde2283",
+  "source_repo": "AlexZander-666/maximum-generalized-five-independent-sets",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "12ea89c69ac9db56a1455723a4724cd61e29aca602b6f0a0927f88ba333a7fb0",
+  "kernel_log_sha256": "146108c050c271414ddff51a4030c0058efe1cc4d1c7010ac879942900a16894",
+  "kernel_log": "verification/kernel.log",
+  "claims": [
+    {
+      "claim_id": "tree5-maximum",
+      "natural_statement": "For all natural p,q with 0 <= q <= 4 and n = 5p+q > 0, among all simple trees on Fin n the maximum number of maximum-cardinality vertex sets inducing components of order at most four is 1 if p=0 and 5^(p-1) + choose(p+3-q,p) otherwise. Both the universal upper bound and an attaining tree are asserted.",
+      "statement_hash": "2722b7e2ed831f128d5c52d0afa14492369ceac2ed906e3457ca3424d9cbd8c7",
+      "proof_declaration": "Tree298.extremal",
+      "canonical_declaration": "Tree298.Claim",
+      "lean_file": "lean/Extremal.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "tree5-construction",
+      "natural_statement": "For p>=1, 0<=q<=4 and every choice of center among p disjoint five-vertex paths, joining their heads in a star and attaching q leaves at the central head gives a tree attaining the stated maximum.",
+      "statement_hash": "fb5b1f63699de6fc199eadaaefa4988cd59b570c9fed344801e8c34f0b94a490",
+      "proof_declaration": "Tree298.witness",
+      "canonical_declaration": "Tree298.WitnessClaim",
+      "lean_file": "lean/Report.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "tree5-residues",
+      "natural_statement": "The formula at p=0 is 1 and at p=1 is 5-q for q=0 through 4. For every p>=1 the terms added to 5^(p-1) are (p+1)(p+2)(p+3)/6, (p+1)(p+2)/2, p+1, 1 and 0 in order of q, with exact divisibility.",
+      "statement_hash": "7daef7e95750ab6e4b5c773645184a3a714db95255a79f6f0e7bd9b517bd82d1",
+      "proof_declaration": "Tree298.formulas",
+      "canonical_declaration": "Tree298.FormulaClaim",
+      "lean_file": "lean/Report.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "local_replay_modules": [
+    "Target",
+    "Wire",
+    "Packing",
+    "RewriteTree",
+    "Fringe",
+    "Port",
+    "Encode",
+    "Normalize",
+    "Under",
+    "Transport",
+    "Count",
+    "Construction",
+    "Iterate",
+    "Rewire",
+    "Fiber",
+    "Compare",
+    "Quotient",
+    "ShiftGraph",
+    "LocalBounds",
+    "ShiftSide",
+    "ShiftCover",
+    "Shift",
+    "Star",
+    "Residues",
+    "Extremal",
+    "Report",
+    "Audit"
+  ],
+  "project_module_count": 27,
+  "project_source_sha256": {
+    "lean/Audit.lean": "518bc8ec2ff65d25314b91aa91c8e241d899abf932fa387106759b424455e8f0",
+    "lean/Compare.lean": "5b035d55432efc54283f9ab69c13bda4e44fac2b1506b79fb31c8cc9ba18e3af",
+    "lean/Construction.lean": "0934ccc5d063ce5bac45db2a61e03fa5868c210932cee919c66221cc8e4ec3c3",
+    "lean/Count.lean": "9883a94e24d5968d8ac5cd790712289ef2bee2b269b7c60756c67ff96ddc2454",
+    "lean/Encode.lean": "cdd9462419b847882ce5d7b467a9378a2171790444a2460de5368d400321695a",
+    "lean/Extremal.lean": "3a44dc49f4c656078069a0eb948b0bab92b66ef61167d8d6a2c18c9ee13449a5",
+    "lean/Fiber.lean": "2cf856b567f2cd0545e711ad28adfe09019e3c224bfe051479b5bdae06b1fb50",
+    "lean/Fringe.lean": "190064e5d3c5c7f73a9f143a2038db50919957c2acf1d372431daf23d065034e",
+    "lean/Iterate.lean": "3ef604bc7528ac8110088fd36753615b7065a52ce72c20bd545db7e593a8cc66",
+    "lean/LocalBounds.lean": "d64c7cbc35de8752cf081ad60aae17cd210f338bd3d431c3dbbbe17b49636bf7",
+    "lean/Normalize.lean": "a4991efaabf4a7196fc78bd132b5d57d08a3a43148b2c7c72991d9e802cf9520",
+    "lean/Packing.lean": "c73e93a1890a8a915feccc6bb72ea84e8a80113e6e29331f12774e52bca1e796",
+    "lean/Port.lean": "e07b51afc22ab7e0dadeb6dced23da7861839465119d38733abea8feb24c7e42",
+    "lean/Quotient.lean": "f5d968ec71d1c3357e9e1c5edec0a01f092aa9133e96dc5b0f2e4d42f3ddb619",
+    "lean/Report.lean": "a20e73bcfde721fff3aff33c05e5da56eeab9bb6af21212ba561692e3cb66c2b",
+    "lean/Residues.lean": "f784f2298235d1c967140828c8edee6f6b01ba2be44888bf9ef79f2fd35627e5",
+    "lean/Rewire.lean": "54232c0a682ddfdc8b6d048e1a1613aad1effb501ff45844e5b8735a82b050a4",
+    "lean/RewriteTree.lean": "77e64da65de8fd4f8a70ebf2164f8f989b2b1d07a43d6e2032b6d90b7bdd13a7",
+    "lean/Shift.lean": "f0b982a56b83a49bbedf1d84dc8de88e1a2f64114474e7e3a86870a6c8b54326",
+    "lean/ShiftCover.lean": "79e3fc7ca2d8606e5db327b0c46e2ba9b1f84871656c734e56f6089cc20f9b42",
+    "lean/ShiftGraph.lean": "9960a5d1f462964a10156b6c1cfede89a17c19a52a2e1218634ffa7c1ae5c050",
+    "lean/ShiftSide.lean": "320be3dd292fc61137aaa5e398f4a1d162d0d40199efc72a770123ceeeaf6b1b",
+    "lean/Star.lean": "f6ab79e426bc75b4fbe653e7571951d27f3be1ced728497ca566e242511f8f07",
+    "lean/Target.lean": "216562d73764ac30282df8349873520612ed9a6041a4b3b493e1e2c99fa439af",
+    "lean/Transport.lean": "f8e36fc1479b62c36f67af423b710ca32e98d9a1248a89a55991ebc83baa814e",
+    "lean/Under.lean": "4a66f28cb8e080fabce8f979ad2717a7ea80c4bbd720ef5f7447b8bafbdd2707",
+    "lean/Wire.lean": "2cedbafcc8c123d28e7fae86ec9d25134ea425abb7d0c0309c3142d695c90d33",
+    "lean/lake-manifest.json": "97f7692b20d032120efaec49b80657b703b391f2675460a7b1e2685b3f02ab88",
+    "lean/lakefile.toml": "5c652d58fd2c6fd9181cfafffb01efc2bb46a63e5dcc92ddf4474e6a89be012a",
+    "lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lean/verify.py": "4b219e19507a7d46d26eb2d14eeec06f20112905d186986fa6bd0569ffc7d8b0"
+  },
+  "dependency_commits": {
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false
+  },
+  "command": "cd lean && python3 -IBu verify.py <locked-package-directory>",
+  "threads": 1
+}
